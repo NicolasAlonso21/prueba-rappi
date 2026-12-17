@@ -1,0 +1,14 @@
+# La clave de Gemini nunca se sube
+.streamlit/secrets.toml
+.env
+
+# Archivos del computador
+.venv/
+__pycache__/
+
+# Datos originales y pruebas que la web no usa
+csv/
+*.zip
+app_anterior.py
+metricas.py
+metricas/
