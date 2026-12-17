@@ -32,6 +32,10 @@ def millones(numero):
     return f"{numero / 1_000_000:.1f} millones".replace(".", ",")
 
 
+def con_puntos(numero):
+    return f"{numero:,}".replace(",", ".")
+
+
 # PARTE 1: encabezado y filtros
 st.html(diseno.encabezado("Disponibilidad de tiendas", "Del 1 al 11 de febrero de 2026, hora de Colombia"))
 
@@ -61,6 +65,12 @@ else:
     frase = "Día normal: no hubo caídas bruscas."
     estado_dia = "normal"
 st.html(diseno.conclusion(frase, estado_dia))
+
+# Tiendas disponibles / total del día
+if momento:
+    st.html(diseno.tiendas_del_dia(
+        f"{hora:%H:%M}", con_puntos(momento["tiendas_visibles"]), con_puntos(momento["maximo_de_tiendas_del_dia"]),
+        momento["porcentaje_del_maximo_del_dia"], m["hora_del_maximo"]))
 
 # PARTE 3: métricas. Cada tarjeta lleva: nombre, valor, explicación y estado (color)
 estado_caidas = "normal" if caidas == 0 else ("atencion" if minutos < 15 else "critico")

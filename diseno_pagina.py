@@ -30,6 +30,14 @@ ESTILOS = """
 .tarjeta .valor { font-size: 38px; font-weight: 700; line-height: 1.2; margin: 8px 0 4px; }
 .tarjeta .nota { font-size: 14px; color: #4A4A4A; line-height: 1.35; }
 
+.total { background: #1E2A4A; border-radius: 20px; padding: 20px 24px; color: #FFFFFF; }
+.total .nombre-t { font-size: 16px; font-weight: 600; }
+.total .cifra { font-size: 38px; font-weight: 700; line-height: 1.2; margin: 6px 0 12px; }
+.total .cifra span { font-size: 22px; font-weight: 600; color: #C9D2EA; }
+.total .barra { background: #44527A; border-radius: 20px; height: 14px; overflow: hidden; }
+.total .lleno { background: #FF6A4A; height: 100%; border-radius: 20px; }
+.total .nota-t { font-size: 14px; color: #DCE3F5; margin-top: 10px; line-height: 1.4; }
+
 .tabla { width: 100%; border-collapse: collapse; font-size: 15px; }
 .tabla th { background: #1E2A4A; color: #FFFFFF; text-align: left; padding: 10px 14px; }
 .tabla td { padding: 10px 14px; border-bottom: 1px solid #E6E9F0; color: #2B2B2B; }
@@ -71,6 +79,14 @@ def tarjeta(nombre, valor, nota, estado):
 
 def tarjetas(lista):
     return '<div class="tarjetas">' + "".join(tarjeta(*datos) for datos in lista) + "</div>"
+
+
+def tiendas_del_dia(hora, disponibles, total, porcentaje, hora_total):
+    return (f'<div class="total"><div class="nombre-t">Tiendas disponibles a las {hora}</div>'
+            f'<div class="cifra">{disponibles} <span>/ {total} ({porcentaje} %)</span></div>'
+            f'<div class="barra"><div class="lleno" style="width:{porcentaje}%"></div></div>'
+            f'<div class="nota-t">El total es el máximo de tiendas visibles ese día, a las {hora_total}. '
+            f'En la mañana es normal que sea bajo, porque las tiendas apenas están abriendo.</div></div>')
 
 
 def tabla(filas):

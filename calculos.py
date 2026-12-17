@@ -74,8 +74,13 @@ def metricas_a_las(dia, hora):
     if momento not in tabla.index:
         return None
     fila = tabla.loc[momento]
+    # Los datos no traen el total de tiendas registradas.
+    # Usamos como total el momento del día con más tiendas visibles.
+    total_del_dia = tabla.loc[tabla["dia"] == momento.date(), "tiendas"].max()
     return {
         "disponibilidad": round(float(fila["disponibilidad"])),
         "tiendas_visibles": int(fila["tiendas"]),
         "tiendas_normales_a_esa_hora": int(fila["normal"]),
+        "maximo_de_tiendas_del_dia": int(total_del_dia),
+        "porcentaje_del_maximo_del_dia": round(float(fila["tiendas"] / total_del_dia * 100)),
     }

@@ -16,6 +16,9 @@ Qué significan los datos:
 - El 11 de febrero solo tiene datos hasta las 15:00. El 8 de febrero no tiene datos de 19:01 a 19:58.
 - Disponibilidad: tiendas visibles comparadas con lo normal a esa misma hora en los otros días.
   100 % es lo normal. 70 % significa que faltan 30 de cada 100. Puede pasar de 100 %.
+- Tiendas disponibles del total del día: tiendas visibles a una hora sobre el máximo de ese día.
+  Ese máximo NO es el total de tiendas registradas en Rappi, que no está en los datos. Acláralo si lo preguntan.
+  En la mañana es bajo porque las tiendas apenas están abriendo, no porque haya una falla.
 - Caída: la disponibilidad baja 20 puntos o más frente a lo habitual de ese día, por 3 minutos o más.
 
 Reglas:
