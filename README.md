@@ -2,7 +2,7 @@
 
 Aplicación web con un dashboard de la disponibilidad de tiendas (1 al 11 de febrero de 2026) y un chatbot que responde preguntas sobre esos datos.
 
-**Web:** prueba-rappi-production.up.railway.app
+**Web:** (https://prueba-rappi-production.up.railway.app)
 
 ## Cómo funciona
 
